@@ -11,12 +11,8 @@ def index(request):
     # TaskList.create_default_lists()
     title = "Tasks"
     task_lists = TaskList.objects.all().order_by("creation_time")
-    viewed_list_query = request.GET.get("l", 31)
-    list_id = int(viewed_list_query)
-    viewed_task_list = TaskList.objects.get(pk=list_id)
     context = {
         "task_lists": task_lists,
-        "viewed_task_list": viewed_task_list,
         "title": title,
     }
 
