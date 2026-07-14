@@ -1,0 +1,4 @@
+/async_tutorial/*
+*.pyc
+db.sqlite3
+*.json

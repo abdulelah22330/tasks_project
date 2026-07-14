@@ -1,0 +1,39 @@
+Simple tasks app (with no authentication, subtasks, lists, ..). Just view, add, delete, and update tasks.
+Add list functionality: view, create, update, and delete lists. Add tasks to lists.
+Tasks can be marked as completed/incomplete (with completion time).
+Add subtasks functionality: tasks can have subtasks(In which case they will be called super tasks). Subtasks cannot have subtasks. If a task is marked completed, its subtasks are marked completed as well.
+5. Use HTML & Bootstrap to do the basic front-end for the app so far.
+
+6. Add deadline functionality (overdue & notifications)
+7. Add repetitions functionality.
+8. Add authentication to the app.
+9. Complete any required front-end tweaking.
+
+
+Mini tasks:
+add completion time.
+- Front-end
+    - 3 dots menu:
+        - For lists:
+            - Sort by: My order, Date, Deadline, Starred recently, Title
+            - Rename list
+            - Delete list
+            - print list (later)
+            - Delete all completed tasks
+            - Clean up old tasks
+        - For tasks:
+            - add deadline
+            - add a subtask 
+            - add attachment
+            - Delete
+            - List of lists to assign to.
+        - For subtask: same as tasks but unindent instead of add subtask
+        - Star button for tasks.
+    - Side bar.
+    - collapse card for completed tasks with number of them. 
+        - List of completed tasks striked through.
+        - Completion time + delete button.
+    - HTMX
+
+- update task and update list.
+- starred functionality.

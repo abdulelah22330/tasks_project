@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<ul class="list bg-base-100 rounded-box shadow-md">
+  <!--Incomplete tasks-->
+  {% for task in viewed_task_list.task_set.incomplete_tasks %}
+    {% include "partials/incomplete_task_row.html" %}
+  {% endfor %}
+
+    <!--Complete tasks-->
+  {% if viewed_task_list.task_set.complete_tasks.exists %}
+  
+  <div class="collapse collapse-arrow bg-base-100 ">
+    <input type="checkbox" name="my-accordion" /> 
+    <div class="collapse-title font-semibold">Completed ({{viewed_task_list.complete_tasks_count}})</div>
+    <div class="collapse-content text-sm" id="complete_tasks">
+      {% for task in viewed_task_list.task_set.complete_tasks  %}
+      {% include "partials/complete_task_row.html" %}
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</ul>
+
+{% endblock content %}
+{% block script_bottom %}
+<script>
+  document.body.addEventListener('htmx:configRequest', (event) => {
+    event.detail.headers['X-CSRFToken'] = '{{ csrf_token }}';
+  });
+</script>
+{% endblock script_bottom %}

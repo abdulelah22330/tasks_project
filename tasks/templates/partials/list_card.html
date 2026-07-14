@@ -1,0 +1,54 @@
+<div class="col-12 m-2">
+        <div class="card" id="list_card">
+            <div class="card-header d-flex justify-content-between">
+                <h5 class="card-title">
+                    {{task_list.name}}
+                </h5>
+                <div class="d-flex justify-content-center">
+                    <a href="{% url "rename_list" task_list.id %}" class="btn btn-sm btn-info m-1">Rename list</a>
+                    <a href="{% url "delete_list" task_list.id %}" class="btn btn-sm btn-danger m-1">Delete list</a>
+                    <a href="{% url "add_task" task_list.id %}" class="btn btn-sm btn-primary m-1">Add a task</a>
+                    
+                    
+                </div>
+            </div>
+            <div class="card-body">
+                <table class="table table-hover table-responsive text-center">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Note</th>
+                            <th>Due date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for task in task_list.task_set.incomplete_tasks %}
+                        {% include "partials/incomplete_task_row.html" %}
+                    {% endfor %}
+                    </tbody>
+                </table>
+                <a class="btn" href="#completed_tasks" data-bs-toggle="collapse">
+                    <i class="bi bi-caret-right-fill"></i>
+                    Completed ({{task_list.complete_tasks_count}})
+                </a>
+                <div class="collapse" id="completed_tasks">
+                    <table class="table table-hover table-responsive text-center">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Completed at</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                            {% for task in task_list.task_set.complete_tasks  %}
+                            {% include "partials/complete_task_row.html" with task=task %}
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>

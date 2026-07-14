@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="d-flex flex-column align-items-center">
+    <h1 class="my-3 py-4">List Information</h1>
+    <form class="m-3" method="POST">
+        {% csrf_token %}
+        <div class="col-auto mb-3">
+            {{ form.name}}
+        </div>
+        <button class="btn btn-primary" type="submit">Submit</button>
+    </form>
+</div>
+{% endblock body %}
+
+
